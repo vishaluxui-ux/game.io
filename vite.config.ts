@@ -1,8 +1,9 @@
-import { defineConfig } from 'vite';
-import { viteSingleFile } from 'vite-plugin-singlefile';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vitest/config';
 
-// The build is one self-contained index.html, so it can be hosted anywhere or opened from disk.
 export default defineConfig({
-  plugins: [viteSingleFile()],
-  build: { target: 'es2022', chunkSizeWarningLimit: 2000 },
+  plugins: [react(), tailwindcss()],
+  // The old prototype keeps its own tests in its own folder.
+  test: { include: ['test/**/*.test.ts'] },
 });

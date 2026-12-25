@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: #0b1220;
+  color: #e5e7eb;
+  font-family: ui-rounded, 'Segoe UI', system-ui, sans-serif;
+}
+
+@utility glass {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background: rgb(17 24 39 / 0.8);
+  backdrop-filter: blur(16px);
+}

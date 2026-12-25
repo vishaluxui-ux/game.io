@@ -1,0 +1,51 @@
+{
+  "size": 10,
+  "legend": { "w": "wood", "k": "kitchen-tile", "b": "bath-tile", "d": "deck" },
+  "floor": [
+    "kkkkwwwwww",
+    "kkkkwwwwww",
+    "kkkkwwwwww",
+    "kkkkwwwwww",
+    "wwwwwwwwww",
+    "wwwwwwwwww",
+    "wwwwwwwwww",
+    "bbbwwwwwww",
+    "bbbddddddd",
+    "bbbddddddd"
+  ],
+  "walls": { "alongX": "#B5533C", "alongY": "#1F6F72" },
+  "spawn": { "x": 5, "y": 4 },
+  "items": [
+    { "uid": "s-fridge", "catalogId": "fridge", "x": 0, "y": 0, "rotation": 0 },
+    { "uid": "s-counter-1", "catalogId": "counter", "x": 1, "y": 0, "rotation": 0 },
+    { "uid": "s-coffee-maker", "catalogId": "coffee-maker", "x": 1, "y": 0, "rotation": 0 },
+    { "uid": "s-stove", "catalogId": "stove", "x": 2, "y": 0, "rotation": 0 },
+    { "uid": "s-counter-2", "catalogId": "counter", "x": 3, "y": 0, "rotation": 0 },
+    { "uid": "s-island", "catalogId": "island", "x": 1, "y": 2, "rotation": 0 },
+    { "uid": "s-stool-1", "catalogId": "stool", "x": 1, "y": 3, "rotation": 0 },
+    { "uid": "s-stool-2", "catalogId": "stool", "x": 2, "y": 3, "rotation": 0 },
+
+    { "uid": "s-bookshelf", "catalogId": "bookshelf", "x": 4, "y": 0, "rotation": 0 },
+    { "uid": "s-desk", "catalogId": "desk", "x": 5, "y": 0, "rotation": 0 },
+    { "uid": "s-computer", "catalogId": "computer", "x": 5, "y": 0, "rotation": 0 },
+    { "uid": "s-desk-chair", "catalogId": "desk-chair", "x": 5, "y": 1, "rotation": 2 },
+    { "uid": "s-guitar", "catalogId": "guitar", "x": 7, "y": 0, "rotation": 0 },
+
+    { "uid": "s-tv", "catalogId": "tv", "x": 0, "y": 4, "rotation": 1 },
+    { "uid": "s-rug", "catalogId": "rug", "x": 1, "y": 4, "rotation": 1 },
+    { "uid": "s-coffee-table", "catalogId": "coffee-table", "x": 2, "y": 4, "rotation": 1 },
+    { "uid": "s-sofa", "catalogId": "sofa", "x": 3, "y": 4, "rotation": 3 },
+    { "uid": "s-plant-1", "catalogId": "plant", "x": 0, "y": 3, "rotation": 0 },
+
+    { "uid": "s-wardrobe", "catalogId": "wardrobe", "x": 9, "y": 0, "rotation": 0 },
+    { "uid": "s-nightstand", "catalogId": "nightstand", "x": 7, "y": 2, "rotation": 0 },
+    { "uid": "s-phone", "catalogId": "phone", "x": 7, "y": 2, "rotation": 0 },
+    { "uid": "s-bed", "catalogId": "bed", "x": 8, "y": 2, "rotation": 0 },
+
+    { "uid": "s-shower", "catalogId": "shower", "x": 0, "y": 7, "rotation": 1 },
+    { "uid": "s-toilet", "catalogId": "toilet", "x": 0, "y": 8, "rotation": 1 },
+    { "uid": "s-sink", "catalogId": "sink", "x": 0, "y": 9, "rotation": 1 },
+
+    { "uid": "s-plant-2", "catalogId": "plant", "x": 9, "y": 9, "rotation": 0 }
+  ]
+}

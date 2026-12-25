@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Game.io street life</title>
+<meta name="claude:search" content="A 3D life simulation game played in the browser. You create a character and an optional family, move into a cottage on a sunny street, work shifts, save coins, make friends, date slowly, adopt a pet, raise children and grow old. Solo prototype with computer-run neighbours. Similar in genre to The Sims.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5f9fd0">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+</head>
+<body>
+<canvas id="view" aria-label="The street. Every person, place and action is also in the panel below."></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" hidden></div>
+<main id="setup" hidden></main>
+<div id="hud" hidden>
+  <button id="gear" type="button" class="round" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 3h3.4l.5 2.500 1.700 1 2.400-.900 1.700 3-1.900 1.600v2l1.900 1.600-1.700 3-2.400-.900-1.700 1-.500 2.500h-3.400l-.500-2.500-1.700-1-2.400.900-1.700-3L5.900 13v-2L4 9.400l1.700-3 2.400.900 1.700-1L10.300 3ZM12 14.800a2.800 2.800 0 1 0 0-5.600 2.800 2.800 0 0 0 0 5.600Z"/></svg></button>
+  <div id="ring" role="group" aria-label="What to do" hidden></div>
+  <section id="chat" aria-label="Chat" hidden></section>
+  <section id="panel" aria-label="Your day">
+    <div id="me"></div>
+    <div id="mid"><div id="tabs" role="tablist"></div><div id="strip" role="tabpanel"></div></div>
+    <div id="money"></div>
+  </section>
+</div>
+<div id="toasts" role="status"></div>
+<div id="cover"><p id="cover-text">Building the street</p><div class="bar"><i id="cover-bar"></i></div></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
