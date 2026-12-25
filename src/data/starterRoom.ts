@@ -1,4 +1,4 @@
-import type { FloorType, PlacedItem, RoomLayout } from '../game/types';
+import type { FloorType, Partition, PlacedItem, RoomLayout } from '../game/types';
 import raw from './starterRoom.json';
 
 const legend = raw.legend as Record<string, FloorType>;
@@ -14,7 +14,7 @@ export function createStarterRoom(): RoomLayout {
         return type;
       }),
     ),
-    walls: { ...raw.walls },
+    partitions: raw.partitions.map((entry) => ({ ...entry }) as Partition),
     spawn: { ...raw.spawn },
     items: raw.items.map((entry) => ({ ...entry }) as PlacedItem),
   };

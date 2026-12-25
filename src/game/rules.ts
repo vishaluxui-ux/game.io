@@ -13,9 +13,9 @@ export const BASE_DECAY: Needs = { energy: 2.2, hunger: 3, hygiene: 1.8, fun: 2.
 const NIGHT_STARTS = 20 * 60;
 const NIGHT_ENDS = 5 * 60;
 
-/** Minimalist gets the full effect up to 12 items, fading to none at 32. */
-const MINIMAL_ITEMS = 12;
-const CLUTTERED_ITEMS = 32;
+/** Minimalist gets the full effect up to 20 items, fading to none at 40. */
+const MINIMAL_ITEMS = 20;
+const CLUTTERED_ITEMS = 40;
 
 const has = (character: Character, trait: TraitId) => character.traits.includes(trait);
 

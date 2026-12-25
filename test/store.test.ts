@@ -135,22 +135,22 @@ test('a challenge with a Mood floor ignores progress made in a bad mood', () => 
 
 test('buying, moving, storing and placing furniture', () => {
   const cash = game().cash;
-  expect(game().buyItem('bed', 5, 5).ok).toBe(false);
-  expect(game().buyItem('plant', 6, 5).ok).toBe(true);
+  expect(game().buyItem('bed', 5, 8).ok).toBe(false);
+  expect(game().buyItem('plant', 6, 8).ok).toBe(true);
   expect(game().cash).toBe(cash - 45);
   const plant = game().room.items.at(-1)!;
   expect(game().moveItem(plant.uid, 0, 0).ok).toBe(false);
-  expect(game().moveItem(plant.uid, 6, 6).ok).toBe(true);
+  expect(game().moveItem(plant.uid, 6, 9).ok).toBe(true);
   expect(game().storeItem('s-desk')).toEqual({ ok: false, reason: 'Clear the top of it first' });
   expect(game().storeItem(plant.uid).ok).toBe(true);
   expect(game().inventory).toEqual({ plant: 1 });
-  expect(game().placeStoredItem('plant', 6, 5).ok).toBe(true);
+  expect(game().placeStoredItem('plant', 6, 8).ok).toBe(true);
   expect(game().inventory).toEqual({});
 });
 
 test('a save comes back the same after a reload', async () => {
   game().saveCharacter({ name: 'Meera', topColor: '#0E9F9A' });
-  game().buyItem('plant', 6, 5);
+  game().buyItem('plant', 6, 8);
   game().queueAction('cook');
   flushSave();
   const text = saved.get(SAVE_KEY)!;
@@ -163,6 +163,15 @@ test('a save comes back the same after a reload', async () => {
   expect(JSON.stringify(restoreSave(game()))).toBe(before);
   expect(game().character.name).toBe('Meera');
   expect(game().characterCreated).toBe(true);
+});
+
+test('a version 1 save keeps the character and cash but gets the new room', async () => {
+  const old = { ...createNewGame(), cash: 1234, characterCreated: true, room: { size: 10, items: [] } };
+  flushSave();
+  saved.set(SAVE_KEY, JSON.stringify({ state: old, version: 1 }));
+  await useGameStore.persist.rehydrate();
+  expect(game().cash).toBe(1234);
+  expect(game().room.items).toHaveLength(createNewGame().room.items.length);
 });
 
 test('damaged saves still open', () => {

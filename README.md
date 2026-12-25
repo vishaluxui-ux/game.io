@@ -2,7 +2,12 @@
 
 A 2.5D isometric daily life simulator for the browser. No server and no account: the game saves in your browser.
 
-**Status: Phase 1 of 3.** The rules, saving, daily challenge and starter room data work. The screen is a flat plan for checking them, and Phase 2 replaces it with the isometric room.
+**Status: Phase 2 of 3.** The isometric room works: walk around, use the furniture, zoom and pan. The panel on the left is temporary, and Phase 3 replaces it with the full HUD.
+
+## How to play
+
+- Click furniture to queue its action. Click the floor to walk there when nothing is queued.
+- Drag to move the view. Scroll, pinch or press `+` and `-` to zoom from 50% to 160%.
 
 ## Run it in VS Code
 
@@ -26,7 +31,8 @@ Open the address it prints, usually http://localhost:5173.
 | Folder | Contents |
 | --- | --- |
 | `src/data` | Furniture catalog, actions, careers, traits, challenge templates, `starterRoom.json` |
-| `src/game` | Types, grid placement, need and pay formulas, game loop |
+| `src/game` | Types, grid, isometric math, pathfinding, the character's movement, camera, formulas, game loop |
+| `src/game/render` | All the drawing: `models.ts` furniture, `person.ts` character, `shell.ts` walls and floor, `city.ts` neighborhood |
 | `src/store` | The game state, synced to `localStorage` under `blockzero-save` |
 | `src/utils` | `dailySeed.ts` and time formatting |
 | `src/components` | React screens |
@@ -36,5 +42,5 @@ Open the address it prints, usually http://localhost:5173.
 ## Phases
 
 1. **Core setup** (done): store, daily seed, room and furniture data, character and trait rules
-2. **Isometric room**: canvas, zoom from 50% to 160%, walking, animated character, clicking furniture
+2. **Isometric room** (done): canvas, zoom from 50% to 160%, walking, animated character, clicking furniture
 3. **HUD**: glass panels, Create Your Sim, action queue, Build/Buy, daily challenge, notifications

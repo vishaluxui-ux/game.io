@@ -38,6 +38,15 @@ export function itemsAt(room: RoomLayout, tile: Tile): PlacedItem[] {
 export const isWalkable = (room: RoomLayout, tile: Tile) =>
   inRoom(room, tile) && itemsAt(room, tile).every((item) => getFurniture(item.catalogId).layer === 'rug');
 
+/** Whether a thin inside wall stands between two neighboring tiles. */
+export function wallBetween(room: RoomLayout, a: Tile, b: Tile): boolean {
+  return room.partitions.some(({ axis, at, from, to }) =>
+    axis === 'x'
+      ? a.x !== b.x && Math.max(a.x, b.x) === at && a.y >= from && a.y < to
+      : a.y !== b.y && Math.max(a.y, b.y) === at && a.x >= from && a.x < to,
+  );
+}
+
 /** Things standing on this item, such as the computer on the desk. */
 export function itemsOnTop(room: RoomLayout, item: PlacedItem): PlacedItem[] {
   if (!getFurniture(item.catalogId).hasSurface) return [];
@@ -50,7 +59,12 @@ export function itemsOnTop(room: RoomLayout, item: PlacedItem): PlacedItem[] {
 export function canPlace(room: RoomLayout, placement: Placement, ignoreUid?: string): boolean {
   const { layer } = getFurniture(placement.catalogId);
   const others: RoomLayout = { ...room, items: room.items.filter((item) => item.uid !== ignoreUid) };
-  return tilesOf(placement).every((tile) => {
+  const tiles = tilesOf(placement);
+  const split = tiles.some((a) =>
+    tiles.some((b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1 && wallBetween(room, a, b)),
+  );
+  if (split) return false;
+  return tiles.every((tile) => {
     if (!inRoom(room, tile)) return false;
     const here = itemsAt(others, tile).map((item) => getFurniture(item.catalogId));
     if (here.some((other) => other.layer === layer)) return false;
@@ -70,9 +84,9 @@ export function standingTiles(room: RoomLayout, item: PlacedItem): Tile[] {
   for (const { x, y } of tilesOf(base)) {
     for (const tile of [{ x: x + 1, y }, { x: x - 1, y }, { x, y: y + 1 }, { x, y: y - 1 }]) {
       const key = `${tile.x},${tile.y}`;
-      if (seen.has(key)) continue;
+      if (seen.has(key) || !isWalkable(room, tile) || wallBetween(room, tile, { x, y })) continue;
       seen.add(key);
-      if (isWalkable(room, tile)) result.push(tile);
+      result.push(tile);
     }
   }
   return result;

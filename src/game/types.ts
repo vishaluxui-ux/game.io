@@ -77,11 +77,23 @@ export interface PlacedItem {
 
 export type FloorType = 'wood' | 'kitchen-tile' | 'bath-tile' | 'deck';
 
+/**
+ * A thin wall inside the room, on the line between two rows of tiles.
+ * axis "x" stands on the line x = at and runs from y = from to y = to. Axis "y" is the other way round.
+ */
+export interface Partition {
+  axis: 'x' | 'y';
+  at: number;
+  from: number;
+  to: number;
+  height: number;
+}
+
 export interface RoomLayout {
   size: number;
   /** floor[y][x]. The two walls stand behind row y = 0 and column x = 0. */
   floor: FloorType[][];
-  walls: { alongX: string; alongY: string };
+  partitions: Partition[];
   spawn: { x: number; y: number };
   items: PlacedItem[];
 }

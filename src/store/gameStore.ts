@@ -416,7 +416,13 @@ export const useGameStore = create<GameState>()(
     }),
     {
       name: SAVE_KEY,
-      version: 1,
+      version: 2,
+      // Version 2 has a new starter room, so the version 1 layout and its queue are dropped.
+      migrate: (saved, version) => {
+        if (version >= 2 || !isRecord(saved)) return saved as GameState;
+        const { room: _room, queue: _queue, ...kept } = saved;
+        return kept as unknown as GameState;
+      },
       storage: createJSONStorage(() => storage),
       merge: (saved, current) => (saved === undefined ? current : { ...current, ...restoreSave(saved) }),
     },
